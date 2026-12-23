@@ -26,7 +26,7 @@ const VOL_SCALE = 10; // volatility multiplier in the denominator
 const VOL_FLOOR = 0.002; // floor so flat prices do not explode the score
 
 // Qualification thresholds (absolute trend filter).
-const LONG_TREND_MIN = 0.015; // 48h log return must be > this
+const LONG_TREND_MIN = 0.005; // 48h log return must be > 0.5% (12h > 0, close > EMA24 and positive score still guard against downtrends; enough trades for the activity guardrail)
 const SHORT_TREND_MIN = 0.0; // 12h log return must be > this
 const EMA_WINDOW = 24;
 // A qualified trend with a negative blended score is a fading trend: require a strictly positive score too.
