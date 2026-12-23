@@ -29,6 +29,8 @@ const VOL_FLOOR = 0.002; // floor so flat prices do not explode the score
 const LONG_TREND_MIN = 0.015; // 48h log return must be > this
 const SHORT_TREND_MIN = 0.0; // 12h log return must be > this
 const EMA_WINDOW = 24;
+// A qualified trend with a negative blended score is a fading trend: require a strictly positive score too.
+const MIN_SCORE = 0.0;
 
 const REBALANCE_EVERY = 6; // bars between scheduled rebalances
 const MIN_HISTORY = HORIZON_LONG + 1; // 49 closes: enough for the 48h return
@@ -145,7 +147,8 @@ function computeSignals(state: BarsState): Signal[] {
       ema24 !== null &&
       r48 > LONG_TREND_MIN &&
       r12 > SHORT_TREND_MIN &&
-      close > ema24;
+      close > ema24 &&
+      score > MIN_SCORE;
 
     out.push({ symbol, score, qualified, ret6: r6, close });
   }
